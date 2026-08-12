@@ -52,11 +52,11 @@ export function AppShell() {
   const initials = (fullName || user?.email || "?").slice(0, 2).toUpperCase();
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[268px_1fr]">
+    <div className="min-h-screen">
       <aside
         className={cn(
           "z-40 flex flex-col bg-sidebar px-5 py-6 text-sidebar-foreground overflow-y-auto",
-          "lg:sticky lg:top-0 lg:h-screen",
+          "lg:fixed lg:inset-y-0 lg:left-0 lg:w-[268px]",
           "max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:w-[268px] max-lg:transition-transform",
           open ? "max-lg:translate-x-0" : "max-lg:-translate-x-full",
         )}
@@ -122,7 +122,7 @@ export function AppShell() {
         />
       )}
 
-      <div className="flex min-w-0 flex-col">
+      <div className="flex min-w-0 flex-col lg:pl-[268px]">
         <header className="flex items-center gap-3 border-b bg-card/70 px-4 py-3 backdrop-blur lg:hidden">
           <button onClick={() => setOpen(true)} aria-label="Open menu">
             <Menu className="h-5 w-5" />
