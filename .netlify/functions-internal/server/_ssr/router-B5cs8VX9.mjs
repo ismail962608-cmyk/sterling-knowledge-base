@@ -2,15 +2,15 @@ import { i as __toESM } from "../_runtime.mjs";
 import { t as __exportAll } from "./rolldown-runtime-D7D4PA-g.mjs";
 import { n as supabase } from "./client-C0t4q7Ar.mjs";
 import { r as SECTION_KEYS, t as API_SECTIONS } from "./api-access-DAm06mot.mjs";
-import { a as require_react, i as require_jsx_runtime, r as createUIMessageStreamResponse } from "../_libs/@ai-sdk/react+[...].mjs";
+import { i as createUIMessageStreamResponse, o as require_jsx_runtime, r as createUIMessageStream, s as require_react } from "../_libs/@ai-sdk/react+[...].mjs";
 import { S as useRouter, _ as createRootRouteWithContext, g as createFileRoute, h as lazyRouteComponent, l as Scripts, m as Outlet, p as createRouter, u as HeadContent, v as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
 import { i as useQueryClient, n as useQuery, r as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
 import { t as Toaster } from "../_libs/sonner.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-BZJde6QC.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-B5cs8VX9.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-DOaEc-YX.css";
+var styles_default = "/assets/styles-dvh1apey.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -265,7 +265,7 @@ function RootComponent() {
 		})] })
 	});
 }
-var $$splitComponentImporter$12 = () => import("./routes-Ba8ozd3C.mjs");
+var $$splitComponentImporter$12 = () => import("./routes-DXoktheH.mjs");
 var Route$14 = createFileRoute("/")({
 	head: () => ({ meta: [
 		{ title: "Sign in | Knowledge Base" },
@@ -292,7 +292,7 @@ var Route$14 = createFileRoute("/")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$12, "component")
 });
-var $$splitComponentImporter$11 = () => import("./route-Uab2XCOq.mjs");
+var $$splitComponentImporter$11 = () => import("./route-CUuz1O3w.mjs");
 var Route$13 = createFileRoute("/_authenticated")({
 	ssr: false,
 	component: lazyRouteComponent($$splitComponentImporter$11, "component")
@@ -324,7 +324,7 @@ var Route$12 = createFileRoute("/api-docs")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$10, "component")
 });
-var $$splitComponentImporter$9 = () => import("./api-access-BHeDb1gz.mjs");
+var $$splitComponentImporter$9 = () => import("./api-access-BSFvQo6v.mjs");
 var Route$11 = createFileRoute("/_authenticated/api-access")({
 	head: () => ({ meta: [
 		{ title: "API access & tokens | Sterling Knowledge Base" },
@@ -343,7 +343,7 @@ var Route$11 = createFileRoute("/_authenticated/api-access")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$9, "component")
 });
-var $$splitComponentImporter$8 = () => import("./approvals-vqa-x15g.mjs");
+var $$splitComponentImporter$8 = () => import("./approvals-Du597Nbm.mjs");
 var Route$10 = createFileRoute("/_authenticated/approvals")({
 	head: () => ({ meta: [
 		{ title: "Approvals | Sterling Knowledge Base" },
@@ -381,7 +381,7 @@ var Route$9 = createFileRoute("/_authenticated/audit")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$7, "component")
 });
-var $$splitComponentImporter$6 = () => import("./directory-Dp4EvdfD.mjs");
+var $$splitComponentImporter$6 = () => import("./directory-DdwKhQyv.mjs");
 var Route$8 = createFileRoute("/_authenticated/directory")({
 	head: () => ({ meta: [
 		{ title: "Resort directory | Sterling Knowledge Base" },
@@ -419,126 +419,240 @@ var Route$7 = createFileRoute("/_authenticated/team")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
+/** Pull the plain text out of the newest user message. */
+function lastUserText(messages) {
+	for (let i = messages.length - 1; i >= 0; i--) {
+		const m = messages[i];
+		if (m?.role !== "user") continue;
+		return m.parts.map((p) => p.type === "text" ? p.text : "").join(" ").trim();
+	}
+	return "";
+}
+/** Map UIMessage conversation history to CoreMessage context. */
+function getCoreMessages(uiMessages) {
+	const coreMessages = [];
+	for (const m of uiMessages) {
+		if (m?.role !== "user" && m?.role !== "assistant") continue;
+		const textContent = (m.parts ?? []).map((p) => p.type === "text" ? p.text : "").join(" ").trim();
+		if (textContent) coreMessages.push({
+			role: m.role,
+			content: textContent
+		});
+	}
+	return coreMessages;
+}
+var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 var Route$6 = createFileRoute("/api/chat")({ server: { handlers: { POST: async ({ request }) => {
 	const body = await request.json();
 	if (!Array.isArray(body.messages)) return new Response("Messages are required", { status: 400 });
-	const [{ resortIndex, findImages, searchKnowledge }] = await Promise.all([import("./kb-search.server-DmNajknm.mjs")]);
-	const index = await resortIndex();
 	const messages = body.messages;
-	const userQuery = messages[messages.length - 1]?.content ?? "";
-	const queryLower = userQuery.toLowerCase();
-	const resort = index.find((r) => queryLower.includes(r.name.toLowerCase()) || queryLower.includes(r.city.toLowerCase()) || queryLower.includes(r.slug.replace(/-/g, " ")));
-	const isImageQuery = [
-		"photo",
-		"image",
-		"picture",
-		"pic",
-		"gallery",
-		"show me",
-		"look at",
-		"see"
-	].some((kw) => queryLower.includes(kw));
-	let streamParts = [];
-	if (isImageQuery) {
-		let subject = "general";
-		if (queryLower.includes("dining") || queryLower.includes("restaurant") || queryLower.includes("food") || queryLower.includes("eat")) subject = "dining";
-		else if (queryLower.includes("pool") || queryLower.includes("swimming")) subject = "pool";
-		else if (queryLower.includes("banquet") || queryLower.includes("hall") || queryLower.includes("wedding")) subject = "banquets";
-		else if (queryLower.includes("lobby") || queryLower.includes("reception")) subject = "lobby";
-		else if (queryLower.includes("room") || queryLower.includes("bedroom") || queryLower.includes("cottage") || queryLower.includes("accommodation")) subject = "rooms";
-		else if (queryLower.includes("activity") || queryLower.includes("game")) subject = "activities";
-		const images = await findImages(subject, resort?.name);
-		streamParts.push({
-			type: "tool-input-available",
-			toolCallId: "call_img",
-			toolName: "findImages",
-			input: {
-				subject,
-				resort: resort?.name ?? ""
-			}
-		});
-		streamParts.push({
-			type: "tool-output-available",
-			toolCallId: "call_img",
-			output: {
-				subject,
-				resort: resort?.name ?? "",
-				images
-			}
-		});
-		const resortLink = resort ? `[${resort.name}](/resorts/${resort.slug})` : "the requested resort";
-		const textResponse = `Here are the ${subject} photos you requested for ${resortLink}. Let me know if you need any other details!`;
-		streamParts.push({
-			type: "text-start",
-			id: "1"
-		});
-		streamParts.push({
-			type: "text-delta",
-			id: "1",
-			delta: textResponse
-		});
-		streamParts.push({
-			type: "text-end",
-			id: "1"
-		});
-	} else {
-		const hits = await searchKnowledge(userQuery, resort?.name);
-		streamParts.push({
-			type: "tool-input-available",
-			toolCallId: "call_kb",
-			toolName: "searchKnowledge",
-			input: {
-				query: userQuery,
-				resort: resort?.name ?? ""
-			}
-		});
-		streamParts.push({
-			type: "tool-output-available",
-			toolCallId: "call_kb",
-			output: { matches: hits.map((h) => ({
-				resort: h.name,
-				location: `${h.city}, ${h.state}`,
-				link: `/resorts/${h.slug}`,
-				summary: h.summary
-			})) }
-		});
-		let textResponse = `Based on the Sterling knowledge base:\n\n`;
-		if (hits.length === 0) textResponse += `No specific records were found matching your query. Please let me know if you want to search for a different resort.`;
-		else hits.forEach((h) => {
-			textResponse += `### [${h.name}](/resorts/${h.slug})\n${h.summary}\n\n`;
-			if (h.facts) {
-				const factLines = h.facts.split("\\n");
-				const queryWords = queryLower.split(/[^a-z0-9]+/).filter((w) => w.length > 3);
-				const relevantLines = factLines.filter((l) => l.toLowerCase().includes(queryLower) || queryWords.some((word) => l.toLowerCase().includes(word))).slice(0, 4);
-				if (relevantLines.length > 0) textResponse += `**Relevant details:**\n` + relevantLines.map((l) => `- ${l.trim()}`).join("\n") + `\n\n`;
-			}
-		});
-		streamParts.push({
-			type: "text-start",
-			id: "1"
-		});
-		streamParts.push({
-			type: "text-delta",
-			id: "1",
-			delta: textResponse
-		});
-		streamParts.push({
-			type: "text-end",
-			id: "1"
-		});
+	const query = lastUserText(messages);
+	const [kb, sim] = await Promise.all([import("./kb-search.server-Dct-JlE0.mjs"), import("./mock-concierge.server-DxEJLSz2.mjs")]);
+	const lovableKey = process.env.LOVABLE_API_KEY;
+	const openaiKey = process.env.OPENAI_API_KEY;
+	const geminiKey = process.env.GEMINI_API_KEY;
+	let model = null;
+	if (lovableKey) try {
+		const { createLovableAiGatewayProvider } = await import("./ai-gateway.server-oNXqK0ri.mjs");
+		model = createLovableAiGatewayProvider(lovableKey).chatModel("gpt-4o-mini");
+	} catch (err) {
+		console.error("Failed to initialize Lovable AI Gateway:", err);
 	}
-	streamParts.push({
-		type: "finish",
-		finishReason: "stop",
-		usage: {
-			promptTokens: 0,
-			completionTokens: 0
+	else if (openaiKey) try {
+		const { createOpenAICompatible } = await import("../_libs/ai-sdk__openai-compatible.mjs").then((n) => n.n);
+		model = createOpenAICompatible({
+			name: "openai",
+			baseURL: "https://api.openai.com/v1",
+			apiKey: openaiKey
+		}).chatModel("gpt-4o-mini");
+	} catch (err) {
+		console.error("Failed to initialize OpenAI provider:", err);
+	}
+	else if (geminiKey) try {
+		const { createOpenAICompatible } = await import("../_libs/ai-sdk__openai-compatible.mjs").then((n) => n.n);
+		model = createOpenAICompatible({
+			name: "gemini",
+			baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
+			apiKey: geminiKey
+		}).chatModel("gemini-1.5-flash");
+	} catch (err) {
+		console.error("Failed to initialize Gemini provider:", err);
+	}
+	const authHeader = request.headers.get("authorization") || "";
+	let userToken = "";
+	if (authHeader.toLowerCase().startsWith("bearer ")) userToken = authHeader.slice(7).trim();
+	let dbClient = kb.supabaseAdmin;
+	if (userToken && userToken !== "undefined" && userToken !== "null") try {
+		const { createClient } = await import("../_libs/supabase__supabase-js.mjs").then((n) => n.n);
+		const SUPABASE_URL = process.env.SUPABASE_URL || "https://utrefkljavjyiuqollqg.supabase.co";
+		const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || "sb_publishable_m25X8F3TWANXm-_sq6-WIw_bX-c2hJ7";
+		const isNewSupabaseApiKey = (value) => value.startsWith("sb_publishable_") || value.startsWith("sb_secret_");
+		const createSupabaseFetch = (supabaseKey) => {
+			return (input, init) => {
+				const headers = new Headers(typeof Request !== "undefined" && input instanceof Request ? input.headers : void 0);
+				if (init?.headers) new Headers(init.headers).forEach((value, key) => headers.set(key, value));
+				if (isNewSupabaseApiKey(supabaseKey) && headers.get("Authorization") === `Bearer ${supabaseKey}`) headers.delete("Authorization");
+				headers.set("apikey", supabaseKey);
+				return fetch(input, {
+					...init,
+					headers
+				});
+			};
+		};
+		dbClient = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+			global: {
+				fetch: createSupabaseFetch(SUPABASE_PUBLISHABLE_KEY),
+				headers: { Authorization: `Bearer ${userToken}` }
+			},
+			auth: {
+				storage: void 0,
+				persistSession: false,
+				autoRefreshToken: false
+			}
+		});
+	} catch (err) {
+		console.error("Failed to initialize user-authenticated Supabase client:", err);
+	}
+	const stream = createUIMessageStream({
+		originalMessages: messages,
+		execute: async ({ writer }) => {
+			const index = await kb.resortIndex(dbClient);
+			const plan = sim.planFor(query, index.map((r) => r.name));
+			const searchId = `kb-${Date.now()}`;
+			writer.write({
+				type: "tool-input-available",
+				toolCallId: searchId,
+				toolName: "searchKnowledge",
+				input: {
+					query,
+					resort: plan.resortHint ?? ""
+				}
+			});
+			const found = await kb.searchKnowledge(query, plan.resortHint, dbClient);
+			const named = plan.resortHint ? found.filter((h) => h.name === plan.resortHint) : [];
+			const hits = named.length ? named : found;
+			writer.write({
+				type: "tool-output-available",
+				toolCallId: searchId,
+				output: { matches: hits.map((h) => ({
+					resort: h.name,
+					location: `${h.city}, ${h.state}`,
+					link: `/resorts/${h.slug}`
+				})) }
+			});
+			let images = [];
+			if (plan.wantsImages) {
+				const imgId = `img-${Date.now()}`;
+				writer.write({
+					type: "tool-input-available",
+					toolCallId: imgId,
+					toolName: "findImages",
+					input: {
+						subject: query,
+						resort: plan.resortHint ?? ""
+					}
+				});
+				images = await kb.findImages(query, plan.resortHint ?? hits[0]?.name, dbClient);
+				writer.write({
+					type: "tool-output-available",
+					toolCallId: imgId,
+					output: {
+						subject: plan.resortHint ?? query,
+						images
+					}
+				});
+			}
+			if (model) try {
+				const coreMessages = getCoreMessages(messages);
+				const systemPrompt = `You are "Sterling Concierge", the official AI assistant for Sterling Resorts.
+Your primary role is to answer questions about Sterling Resorts using the factual information retrieved from the resort knowledge base.
+
+Rules:
+1. Base your answer ONLY on the provided Resort Data and matching images. Do not make up any information or quote external sources.
+2. If details (e.g. specific room types, contact details, restaurant names, activities, or seasonality wear) are present in the provided Resort Data, you must include them in your response. Ensure the response is highly detailed, comprehensive, and professional.
+3. Be conversational and warm. Speak directly to the user.
+4. Format your response beautifully using markdown (headers, bolding, bullet points, tables where appropriate).
+5. If the user asks for images or photos and matching images are listed in the images array, mention that you've fetched the photographs for them, which are displayed below.
+6. Since you are an assistant, never output raw database JSON. Present the values in readable sentences or clean lists.
+
+Retrieved Resort Data:
+${hits.map((hit) => `
+### ${hit.name}
+Location: ${hit.city}, ${hit.state} (${hit.zone} zone)
+Summary: ${hit.summary}
+Detailed Facts:
+${hit.facts}
+`).join("\n\n")}
+
+${images.length ? `Retrieved Images:
+${images.map((img) => `- Path: ${img.path}, Caption: ${img.caption}, Category: ${img.category}`).join("\n")}` : ""}`;
+				const { streamText } = await import("../_libs/@ai-sdk/react+[...].mjs").then((n) => n.a);
+				const result = streamText({
+					model,
+					system: systemPrompt,
+					messages: coreMessages
+				});
+				const textId = `txt-${Date.now()}`;
+				writer.write({
+					type: "text-start",
+					id: textId
+				});
+				for await (const chunk of result.textStream) writer.write({
+					type: "text-delta",
+					id: textId,
+					delta: chunk
+				});
+				writer.write({
+					type: "text-end",
+					id: textId
+				});
+			} catch (e) {
+				console.error("[api/chat] Error during LLM generation, falling back to simulator:", e);
+				const text = sim.composeAnswer(plan, hits, images);
+				const textId = `txt-${Date.now()}`;
+				writer.write({
+					type: "text-start",
+					id: textId
+				});
+				for (const chunk of text.match(/\S+\s*/g) ?? [text]) {
+					writer.write({
+						type: "text-delta",
+						id: textId,
+						delta: chunk
+					});
+					await sleep(12);
+				}
+				writer.write({
+					type: "text-end",
+					id: textId
+				});
+			}
+			else {
+				const text = "_Note: Running in offline simulation mode. To enable real AI responses, configure LOVABLE_API_KEY, OPENAI_API_KEY, or GEMINI_API_KEY._\n\n" + sim.composeAnswer(plan, hits, images);
+				const textId = `txt-${Date.now()}`;
+				writer.write({
+					type: "text-start",
+					id: textId
+				});
+				for (const chunk of text.match(/\S+\s*/g) ?? [text]) {
+					writer.write({
+						type: "text-delta",
+						id: textId,
+						delta: chunk
+					});
+					await sleep(12);
+				}
+				writer.write({
+					type: "text-end",
+					id: textId
+				});
+			}
+		},
+		onError: (error) => {
+			console.error("[api/chat]", error);
+			return "The knowledge base could not be reached just now. Please retry.";
 		}
 	});
-	const stream = new ReadableStream({ start(controller) {
-		streamParts.forEach((part) => controller.enqueue(part));
-		controller.close();
-	} });
 	return createUIMessageStreamResponse({ stream });
 } } } });
 var $$splitComponentImporter$4 = () => import("./assistant-Bb-uD4P-.mjs");
@@ -560,7 +674,7 @@ var Route$5 = createFileRoute("/_authenticated/assistant/")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-var $$splitComponentImporter$3 = () => import("../_threadId-B664eeBP.mjs");
+var $$splitComponentImporter$3 = () => import("../_threadId-aqvIKoSG.mjs");
 var Route$4 = createFileRoute("/_authenticated/assistant/$threadId")({
 	head: () => ({ meta: [
 		{ title: "Sterling Concierge | Resort knowledge chat" },
@@ -579,7 +693,7 @@ var Route$4 = createFileRoute("/_authenticated/assistant/$threadId")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$3, "component")
 });
-var $$splitComponentImporter$2 = () => import("./resorts._slug-D0OGyg1G.mjs");
+var $$splitComponentImporter$2 = () => import("./resorts._slug-CcW6sG-9.mjs");
 var Route$3 = createFileRoute("/_authenticated/resorts/$slug")({
 	head: () => ({ meta: [
 		{ title: "Resort microsite | Sterling Knowledge Base" },
@@ -606,7 +720,7 @@ var Route$3 = createFileRoute("/_authenticated/resorts/$slug")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./workspace-3dcF7--G.mjs");
+var $$splitComponentImporter$1 = () => import("./workspace-DbKoCiQJ.mjs");
 var Route$2 = createFileRoute("/_authenticated/workspace/")({
 	head: () => ({ meta: [
 		{ title: "Content workspace | Sterling Knowledge Base" },
@@ -625,7 +739,7 @@ var Route$2 = createFileRoute("/_authenticated/workspace/")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("../_resortId-DCBDyKbz.mjs");
+var $$splitComponentImporter = () => import("../_resortId-BUm_cXx7.mjs");
 var Route$1 = createFileRoute("/_authenticated/workspace/$resortId")({
 	validateSearch: (search) => {
 		const out = {};
@@ -682,7 +796,7 @@ var Route = createFileRoute("/api/public  v1/$")({ server: { handlers: {
 		const started = Date.now();
 		const url = new URL(request.url);
 		const segments = (params._splat ?? "").split("/").filter(Boolean);
-		const gateway = await import("./api-gateway.server-CxUy-aAR.mjs");
+		const gateway = await import("./api-gateway.server-y4uYzWgM.mjs");
 		if (segments[0] === "sections" && segments.length === 1) return json({ sections: API_SECTIONS.map(({ key, label, description }) => ({
 			key,
 			label,

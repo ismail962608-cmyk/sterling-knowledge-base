@@ -1,5 +1,5 @@
 import { i as __toESM } from "../../_runtime.mjs";
-import { a as require_react, i as require_jsx_runtime } from "../@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime, s as require_react } from "../@ai-sdk/react+[...].mjs";
 import { a as offset, c as useFloating, i as limitShift, n as flip, o as shift, r as hide, s as size, t as arrow } from "../@floating-ui/react-dom+[...].mjs";
 import { l as useLayoutEffect2, o as Primitive, p as useComposedRefs, u as createContextScope } from "./react-collapsible+[...].mjs";
 import { h as useCallbackRef } from "./react-dialog+[...].mjs";

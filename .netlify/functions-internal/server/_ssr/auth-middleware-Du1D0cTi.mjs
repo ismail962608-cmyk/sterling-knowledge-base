@@ -1,7 +1,7 @@
 import { t as createClient } from "../_libs/supabase__supabase-js.mjs";
 import { n as createMiddleware } from "./createCsrfMiddleware-jzif2P7h.mjs";
-import { a as getRequest } from "./server-BeEFVZ0G.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/auth-middleware-BwEYpNj2.js
+import { a as getRequest } from "./server-h1qbJlF9.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/auth-middleware-Du1D0cTi.js
 function isNewSupabaseApiKey(value) {
 	return value.startsWith("sb_publishable_") || value.startsWith("sb_secret_");
 }

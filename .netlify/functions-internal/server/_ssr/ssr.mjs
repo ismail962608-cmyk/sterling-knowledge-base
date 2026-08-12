@@ -91,9 +91,18 @@ function renderErrorPage() {
   </body>
 </html>`;
 }
+if (typeof globalThis.WebSocket === "undefined") globalThis.WebSocket = class {
+	static CONNECTING = 0;
+	static OPEN = 1;
+	static CLOSING = 2;
+	static CLOSED = 3;
+	constructor() {
+		throw new Error("WebSockets are not supported/needed on the server.");
+	}
+};
 var serverEntryPromise;
 async function getServerEntry() {
-	if (!serverEntryPromise) serverEntryPromise = import("./server-BeEFVZ0G.mjs").then((n) => n.t).then((m) => m.default ?? m);
+	if (!serverEntryPromise) serverEntryPromise = import("./server-h1qbJlF9.mjs").then((n) => n.t).then((m) => m.default ?? m);
 	return serverEntryPromise;
 }
 async function normalizeCatastrophicSsrResponse(response) {

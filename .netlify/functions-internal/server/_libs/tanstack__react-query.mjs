@@ -1,5 +1,5 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as require_react, i as require_jsx_runtime } from "./@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime, s as require_react } from "./@ai-sdk/react+[...].mjs";
 import { a as environmentManager, i as notifyManager, n as MutationObserver, o as noop, r as QueryObserver, s as shouldThrowError } from "./tanstack__query-core.mjs";
 //#region node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);

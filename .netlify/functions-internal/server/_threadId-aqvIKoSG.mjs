@@ -1,8 +1,8 @@
 import { i as __toESM } from "./_runtime.mjs";
-import { a as require_react, i as require_jsx_runtime, n as DefaultChatTransport, t as useChat } from "./_libs/@ai-sdk/react+[...].mjs";
+import { n as DefaultChatTransport, o as require_jsx_runtime, s as require_react, t as useChat } from "./_libs/@ai-sdk/react+[...].mjs";
 import { b as useNavigate, v as Link } from "./_libs/@tanstack/react-router+[...].mjs";
 import { n as toast } from "./_libs/sonner.mjs";
-import { i as Route$4 } from "./_ssr/router-BZJde6QC.mjs";
+import { a as useAuth, i as Route$4 } from "./_ssr/router-B5cs8VX9.mjs";
 import { t as cva } from "./_libs/class-variance-authority+clsx.mjs";
 import { t as Qs } from "./_libs/streamdown+[...].mjs";
 import { t as cn } from "./_ssr/utils-C_uf36nf.mjs";
@@ -21,7 +21,7 @@ import { t as f } from "./_libs/@streamdown/mermaid+[...].mjs";
 import { t as nanoid } from "./_libs/nanoid.mjs";
 import { t as motion } from "./_libs/motion.mjs";
 import { n as createHighlighter } from "./_libs/shiki.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_threadId-B664eeBP.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_threadId-aqvIKoSG.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var concierge_mark_default = "/assets/concierge-mark-BvEGDfpz.png";
@@ -911,7 +911,11 @@ function ThreadRail({ threads, activeId, onNew, onDelete }) {
 	});
 }
 function ChatWindow({ threadId, initialMessages, onPersist, onQuit }) {
-	const transport = (0, import_react.useMemo)(() => new DefaultChatTransport({ api: "/api/chat" }), []);
+	const { session } = useAuth();
+	const transport = (0, import_react.useMemo)(() => new DefaultChatTransport({
+		api: "/api/chat",
+		headers: { Authorization: `Bearer ${session?.access_token ?? ""}` }
+	}), [session?.access_token]);
 	useNavigate();
 	const { messages, sendMessage, status, stop } = useChat({
 		id: threadId,
@@ -949,124 +953,109 @@ function ChatWindow({ threadId, initialMessages, onPersist, onQuit }) {
 	]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "relative flex min-w-0 flex-1 flex-col",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "absolute right-4 top-4 z-20",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					variant: "ghost",
-					size: "icon",
-					onClick: onQuit,
-					className: "h-8 w-8 rounded-full border bg-background/80 shadow-sm backdrop-blur-sm hover:bg-muted",
-					"aria-label": "Quit chat",
-					title: "Quit chat",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4 text-muted-foreground" })
-				})
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Conversation, {
-				className: "flex-1",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ConversationContent, {
-					className: "mx-auto w-full max-w-3xl gap-6 px-4 py-8",
-					children: [messages.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "py-10 text-center",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								src: concierge_mark_default,
-								alt: "Sterling Concierge",
-								width: 512,
-								height: 512,
-								className: "mx-auto h-20 w-20"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
-								className: "mt-4 font-display text-3xl font-semibold",
-								children: ["Ask the ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "brand-text-gradient",
-									children: "knowledge base"
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mx-auto mt-2 max-w-lg text-muted-foreground",
-								children: "Rooms, dining, banquets, activities, connectivity, seasonality, policies and photographs — for every Sterling resort, answered in seconds."
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-8 grid gap-3 text-left sm:grid-cols-2",
-								children: SUGGESTIONS.map(({ icon: Icon, text }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => send(text),
-									className: "flex items-start gap-3 rounded-xl border bg-card p-4 text-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "mt-0.5 h-4 w-4 shrink-0 text-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: text })]
-								}, text))
-							})
-						]
-					}) : messages.map((message) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Message, {
-						from: message.role,
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageContent, { children: message.parts.map((part, i) => {
-							if (part.type === "text") return message.role === "assistant" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageResponse, { children: part.text }, i) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "whitespace-pre-wrap",
-								children: part.text
-							}, i);
-							if (part.type === "tool-findImages") {
-								const output = part.state === "output-available" ? part.output : void 0;
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tool, {
-									defaultOpen: false,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolHeader, {
-										type: "tool-Media library search",
-										state: part.state
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ToolContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolInput, { input: part.input }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolOutput, {
-										output: `${output?.images?.length ?? 0} photo(s) matched`,
-										errorText: part.state === "output-error" ? part.errorText : void 0
-									})] })]
-								}), output?.images?.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImageResults, {
-									subject: output.subject ?? "",
-									images: output.images
-								}) : null] }, i);
-							}
-							if (part.type === "tool-searchKnowledge") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tool, {
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Conversation, {
+			className: "flex-1",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ConversationContent, {
+				className: "mx-auto w-full max-w-3xl gap-6 px-4 py-8",
+				children: [messages.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "py-10 text-center",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: concierge_mark_default,
+							alt: "Sterling Concierge",
+							width: 512,
+							height: 512,
+							className: "mx-auto h-20 w-20"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+							className: "mt-4 font-display text-3xl font-semibold",
+							children: ["Ask the ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "brand-text-gradient",
+								children: "knowledge base"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mx-auto mt-2 max-w-lg text-muted-foreground",
+							children: "Rooms, dining, banquets, activities, connectivity, seasonality, policies and photographs — for every Sterling resort, answered in seconds."
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "mt-8 grid gap-3 text-left sm:grid-cols-2",
+							children: SUGGESTIONS.map(({ icon: Icon, text }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => send(text),
+								className: "flex items-start gap-3 rounded-xl border bg-card p-4 text-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "mt-0.5 h-4 w-4 shrink-0 text-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: text })]
+							}, text))
+						})
+					]
+				}) : messages.map((message) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Message, {
+					from: message.role,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageContent, { children: message.parts.map((part, i) => {
+						if (part.type === "text") return message.role === "assistant" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageResponse, { children: part.text }, i) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "whitespace-pre-wrap",
+							children: part.text
+						}, i);
+						if (part.type === "tool-findImages") {
+							const output = part.state === "output-available" ? part.output : void 0;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tool, {
 								defaultOpen: false,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolHeader, {
-									type: "tool-Knowledge base lookup",
+									type: "tool-Media library search",
 									state: part.state
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ToolContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolInput, { input: part.input }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolOutput, {
-									output: part.state === "output-available" ? `${part.output.matches?.length ?? 0} resort record(s) reviewed` : void 0,
+									output: `${output?.images?.length ?? 0} photo(s) matched`,
 									errorText: part.state === "output-error" ? part.errorText : void 0
 								})] })]
-							}, i);
-							return null;
-						}) })
-					}, message.id)), status === "submitted" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Message, {
-						from: "assistant",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shimmer, { children: "Searching the knowledge base…" }) })
+							}), output?.images?.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImageResults, {
+								subject: output.subject ?? "",
+								images: output.images
+							}) : null] }, i);
+						}
+						if (part.type === "tool-searchKnowledge") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tool, {
+							defaultOpen: false,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolHeader, {
+								type: "tool-Knowledge base lookup",
+								state: part.state
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ToolContent, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolInput, { input: part.input }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolOutput, {
+								output: part.state === "output-available" ? `${part.output.matches?.length ?? 0} resort record(s) reviewed` : void 0,
+								errorText: part.state === "output-error" ? part.errorText : void 0
+							})] })]
+						}, i);
+						return null;
+					}) })
+				}, message.id)), status === "submitted" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Message, {
+					from: "assistant",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageContent, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shimmer, { children: "Searching the knowledge base…" }) })
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConversationScrollButton, {})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "border-t bg-card/60 px-4 py-4 backdrop-blur",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mx-auto w-full max-w-3xl",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(PromptInput, {
+					onSubmit: (message, event) => {
+						event.preventDefault();
+						send(message.text || input);
+					},
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptInputTextarea, {
+						ref: textareaRef,
+						value: input,
+						onChange: (e) => setInput(e.target.value),
+						placeholder: "Ask anything — “show me the dining room photos of Sterling Corbett”"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptInputFooter, {
+						className: "justify-end",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptInputSubmit, {
+							status,
+							disabled: !input.trim() && !busy,
+							onStop: stop
+						})
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConversationScrollButton, {})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "border-t bg-card/60 px-4 py-4 backdrop-blur",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mx-auto w-full max-w-3xl",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(PromptInput, {
-						onSubmit: (message, event) => {
-							event.preventDefault();
-							send(message.text || input);
-						},
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptInputTextarea, {
-							ref: textareaRef,
-							value: input,
-							onChange: (e) => setInput(e.target.value),
-							placeholder: "Ask anything — “show me the dining room photos of Sterling Corbett”"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptInputFooter, {
-							className: "justify-end",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptInputSubmit, {
-								status,
-								disabled: !input.trim() && !busy,
-								onStop: stop
-							})
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-2 text-center text-[11px] text-muted-foreground",
-						children: "Answers come from approved Sterling knowledge-base records. Verify tariffs before quoting."
-					})]
-				})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "mt-2 text-center text-[11px] text-muted-foreground",
+					children: "Answers come from approved Sterling knowledge-base records. Verify tariffs before quoting."
+				})]
 			})
-		]
+		})]
 	});
 }
 function useThreadStore(activeId) {

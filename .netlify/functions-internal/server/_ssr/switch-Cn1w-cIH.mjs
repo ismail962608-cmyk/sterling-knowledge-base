@@ -1,5 +1,5 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as require_react, i as require_jsx_runtime } from "../_libs/@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime, s as require_react } from "../_libs/@ai-sdk/react+[...].mjs";
 import { t as cn } from "./utils-C_uf36nf.mjs";
 import { n as SwitchThumb, t as Switch$1 } from "../_libs/radix-ui__react-switch.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/switch-Cn1w-cIH.js

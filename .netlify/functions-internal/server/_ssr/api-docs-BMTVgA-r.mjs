@@ -1,5 +1,5 @@
 import { i as SENSITIVE_SECTIONS, n as DEFAULT_SCOPES, t as API_SECTIONS } from "./api-access-DAm06mot.mjs";
-import { i as require_jsx_runtime } from "../_libs/@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime } from "../_libs/@ai-sdk/react+[...].mjs";
 import { v as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as X } from "../_libs/lucide-react.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/api-docs-BMTVgA-r.js

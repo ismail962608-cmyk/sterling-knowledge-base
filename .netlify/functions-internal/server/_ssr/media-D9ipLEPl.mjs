@@ -1,5 +1,5 @@
 import { n as supabase } from "./client-C0t4q7Ar.mjs";
-import { i as require_jsx_runtime } from "../_libs/@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime } from "../_libs/@ai-sdk/react+[...].mjs";
 import { n as useQuery } from "../_libs/tanstack__react-query.mjs";
 import { t as cn } from "./utils-C_uf36nf.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/media-D9ipLEPl.js

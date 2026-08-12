@@ -1,7 +1,7 @@
-import { n as createServerFn } from "./server-BeEFVZ0G.mjs";
-import { t as requireSupabaseAuth } from "./auth-middleware-BwEYpNj2.mjs";
-import { t as createServerRpc } from "./createServerRpc-BGVf2ZgC.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/api-admin.functions-BchOYiJB.js
+import { n as createServerFn } from "./server-h1qbJlF9.mjs";
+import { t as requireSupabaseAuth } from "./auth-middleware-Du1D0cTi.mjs";
+import { t as createServerRpc } from "./createServerRpc-CH-poyRH.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/api-admin.functions-D4DRg4Qo.js
 async function assertAdmin(context) {
 	const { data, error } = await context.supabase.rpc("has_role", {
 		_user_id: context.userId,
@@ -97,7 +97,7 @@ var createApiToken = createServerFn({ method: "POST" }).middleware([requireSupab
 	await assertAdmin(context);
 	const { supabase, userId } = context;
 	const { SECTION_KEYS } = await import("./api-access-DAm06mot.mjs").then((n) => n.o).then((n) => n.o);
-	const { generateToken } = await import("./api-gateway.server-CxUy-aAR.mjs");
+	const { generateToken } = await import("./api-gateway.server-y4uYzWgM.mjs");
 	const scopes = data.scopes.filter((s) => SECTION_KEYS.includes(s));
 	if (!scopes.length) throw new Error("No valid data sections were selected.");
 	const { token, hash, prefix } = generateToken();

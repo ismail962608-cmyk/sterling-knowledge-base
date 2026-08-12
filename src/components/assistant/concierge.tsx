@@ -4,6 +4,7 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { toast } from "sonner";
 import conciergeMark from "@/assets/concierge-mark.png";
+import { useAuth } from "@/lib/auth";
 import {
   Conversation,
   ConversationContent,
@@ -120,7 +121,17 @@ export function ChatWindow({
   onPersist: (messages: UIMessage[]) => void;
   onQuit?: () => void;
 }) {
-  const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
+  const { session } = useAuth();
+  const transport = useMemo(
+    () =>
+      new DefaultChatTransport({
+        api: "/api/chat",
+        headers: {
+          Authorization: `Bearer ${session?.access_token ?? ""}`,
+        },
+      }),
+    [session?.access_token],
+  );
   const navigate = useNavigate();
   const { messages, sendMessage, status, stop } = useChat({
     id: threadId,
@@ -158,18 +169,6 @@ export function ChatWindow({
 
   return (
     <div className="relative flex min-w-0 flex-1 flex-col">
-      <div className="absolute right-4 top-4 z-20">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={onQuit}
-          className="h-8 w-8 rounded-full border bg-background/80 shadow-sm backdrop-blur-sm hover:bg-muted"
-          aria-label="Quit chat"
-          title="Quit chat"
-        >
-          <X className="h-4 w-4 text-muted-foreground" />
-        </Button>
-      </div>
       <Conversation className="flex-1">
         <ConversationContent className="mx-auto w-full max-w-3xl gap-6 px-4 py-8">
           {messages.length === 0 ? (

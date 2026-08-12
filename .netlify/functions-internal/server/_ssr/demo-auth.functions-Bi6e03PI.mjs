@@ -1,8 +1,8 @@
-import { n as createServerFn } from "./server-BeEFVZ0G.mjs";
-import { t as createServerRpc } from "./createServerRpc-BGVf2ZgC.mjs";
+import { n as createServerFn } from "./server-h1qbJlF9.mjs";
+import { t as createServerRpc } from "./createServerRpc-CH-poyRH.mjs";
 import { t as ROLE_ACCOUNTS } from "./roles-CWnvjo31.mjs";
 import { n as objectType, t as enumType } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/demo-auth.functions-BN3-0yt-.js
+//#region node_modules/.nitro/vite/services/ssr/assets/demo-auth.functions-Bi6e03PI.js
 /**
 * Ensures the fixed demo account for a role exists (confirmed, with profile + role row).
 * Credentials are server-side constants — the client only sends the role key.
@@ -19,7 +19,7 @@ var ensureRoleAccount = createServerFn({ method: "POST" }).inputValidator((data)
 ]) }).parse(data)).handler(ensureRoleAccount_createServerFn_handler, async ({ data }) => {
 	const account = ROLE_ACCOUNTS.find((a) => a.role === data.role);
 	if (!account) throw new Error("Unknown role");
-	const { supabaseAdmin } = await import("./client.server-B-vy_e7B.mjs");
+	const { supabaseAdmin } = await import("./client.server-By6y98ig.mjs").then((n) => n.t).then((n) => n.t);
 	try {
 		const { data: list } = await supabaseAdmin.auth.admin.listUsers({ perPage: 200 });
 		let user = list?.users.find((u) => u.email === account.email) ?? null;

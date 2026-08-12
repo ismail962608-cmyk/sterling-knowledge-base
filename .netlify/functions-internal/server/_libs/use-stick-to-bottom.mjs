@@ -1,5 +1,5 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as require_react } from "./@ai-sdk/react+[...].mjs";
+import { s as require_react } from "./@ai-sdk/react+[...].mjs";
 //#region node_modules/use-stick-to-bottom/dist/useStickToBottom.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 /*!---------------------------------------------------------------------------------------------

@@ -1,5 +1,5 @@
-import { supabaseAdmin } from "./client.server-B-vy_e7B.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/kb-search.server-DmNajknm.js
+import { n as supabaseAdmin } from "./client.server-By6y98ig.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/kb-search.server-Dct-JlE0.js
 var CHILD_TABLES = [
 	{
 		table: "resort_rooms",
@@ -104,8 +104,8 @@ function line(row, keys) {
 }
 var tokenise = (q) => q.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 2);
 /** Lightweight retrieval over the resort knowledge base. */
-async function searchKnowledge(query, resortHint) {
-	const { data: resorts } = await supabaseAdmin.from("resorts").select("id,slug,name,city,state,zone,summary,address,contact").eq("is_active", true);
+async function searchKnowledge(query, resortHint, client = supabaseAdmin) {
+	const { data: resorts } = await client.from("resorts").select("id,slug,name,city,state,zone,summary,address,contact").eq("is_active", true);
 	const all = resorts ?? [];
 	const terms = tokenise(`${query} ${resortHint ?? ""}`);
 	const scored = all.map((r) => {
@@ -118,7 +118,7 @@ async function searchKnowledge(query, resortHint) {
 	const top = (scored[0]?.score ?? 0) > 0 ? scored.filter((s) => s.score > 0).slice(0, 3) : scored.slice(0, 4);
 	const hits = [];
 	for (const { resort } of top) {
-		const [profileRes, ...childRes] = await Promise.all([supabaseAdmin.from("resort_profile").select("*").eq("resort_id", resort.id).maybeSingle(), ...CHILD_TABLES.map((spec) => supabaseAdmin.from(spec.table).select("*").eq("resort_id", resort.id).limit(14))]);
+		const [profileRes, ...childRes] = await Promise.all([client.from("resort_profile").select("*").eq("resort_id", resort.id).maybeSingle(), ...CHILD_TABLES.map((spec) => client.from(spec.table).select("*").eq("resort_id", resort.id).limit(14))]);
 		const parts = [];
 		const profile = profileRes.data;
 		if (profile) {
@@ -156,8 +156,8 @@ async function searchKnowledge(query, resortHint) {
 	}
 	return hits;
 }
-async function findImages(query, resortHint) {
-	const { data: resorts } = await supabaseAdmin.from("resorts").select("id,slug,name,hero_image_url").eq("is_active", true);
+async function findImages(query, resortHint, client = supabaseAdmin) {
+	const { data: resorts } = await client.from("resorts").select("id,slug,name,hero_image_url").eq("is_active", true);
 	const all = resorts ?? [];
 	const generic = /* @__PURE__ */ new Set([
 		"sterling",
@@ -174,7 +174,7 @@ async function findImages(query, resortHint) {
 	const matching = all.filter((r) => hintTerms.some((t) => r.name.toLowerCase().includes(t)));
 	const pool = matching.length ? matching : all.slice(0, 3);
 	if (pool.length === 0) return [];
-	const { data: gallery } = await supabaseAdmin.from("resort_gallery").select("image_path,caption,category,resort_id").in("resort_id", pool.map((r) => r.id)).neq("image_path", "").limit(120);
+	const { data: gallery } = await client.from("resort_gallery").select("image_path,caption,category,resort_id").in("resort_id", pool.map((r) => r.id)).neq("image_path", "").limit(120);
 	const nameById = new Map(pool.map((r) => [r.id, r]));
 	const qTerms = tokenise(query);
 	const rows = (gallery ?? []).map((g) => {
@@ -202,8 +202,8 @@ async function findImages(query, resortHint) {
 		resortSlug: r.slug
 	}));
 }
-async function resortIndex() {
-	const { data } = await supabaseAdmin.from("resorts").select("name,slug,city,state,zone,is_published").eq("is_active", true).order("name");
+async function resortIndex(client = supabaseAdmin) {
+	const { data } = await client.from("resorts").select("name,slug,city,state,zone,is_published").eq("is_active", true).order("name");
 	return data ?? [];
 }
 //#endregion

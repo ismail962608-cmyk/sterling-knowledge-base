@@ -1,5 +1,12 @@
+import { n as __exportAll } from "../_runtime.mjs";
+import { t as __exportAll$1 } from "./rolldown-runtime-D7D4PA-g.mjs";
 import { t as createClient } from "../_libs/supabase__supabase-js.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/client.server-B-vy_e7B.js
+//#region node_modules/.nitro/vite/services/ssr/assets/client.server-By6y98ig.js
+var client_server_By6y98ig_exports = /* @__PURE__ */ __exportAll({
+	n: () => supabaseAdmin,
+	t: () => client_server_exports
+});
+var client_server_exports = /* @__PURE__ */ __exportAll$1({ supabaseAdmin: () => supabaseAdmin });
 function isNewSupabaseApiKey(value) {
 	return value.startsWith("sb_publishable_") || value.startsWith("sb_secret_");
 }
@@ -38,4 +45,4 @@ var supabaseAdmin = new Proxy({}, { get(_, prop, receiver) {
 	return Reflect.get(_supabaseAdmin, prop, receiver);
 } });
 //#endregion
-export { supabaseAdmin };
+export { supabaseAdmin as n, client_server_By6y98ig_exports as t };

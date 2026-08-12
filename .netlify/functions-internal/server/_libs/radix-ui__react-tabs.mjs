@@ -1,5 +1,5 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as require_react, i as require_jsx_runtime } from "./@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime, s as require_react } from "./@ai-sdk/react+[...].mjs";
 import { a as useId, c as useControllableState, i as Presence, o as Primitive, u as createContextScope } from "./@radix-ui/react-collapsible+[...].mjs";
 import { t as composeEventHandlers } from "./radix-ui__primitive.mjs";
 import { t as useDirection } from "./radix-ui__react-direction.mjs";

@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as require_react } from "../_libs/@ai-sdk/react+[...].mjs";
+import { s as require_react } from "../_libs/@ai-sdk/react+[...].mjs";
 import { L as isRedirect, S as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
-import { i as getServerFnById, r as TSS_SERVER_FUNCTION } from "./server-BeEFVZ0G.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/createSsrRpc-DTroa1QN.js
+import { i as getServerFnById, r as TSS_SERVER_FUNCTION } from "./server-h1qbJlF9.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/createSsrRpc-Dy9gKA2h.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 function useServerFn(serverFn) {
 	const router = useRouter();

@@ -1,14 +1,14 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as supabase } from "./client-C0t4q7Ar.mjs";
-import { a as require_react, i as require_jsx_runtime } from "../_libs/@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime, s as require_react } from "../_libs/@ai-sdk/react+[...].mjs";
 import { v as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as useQuery } from "../_libs/tanstack__react-query.mjs";
-import { a as useAuth } from "./router-BZJde6QC.mjs";
+import { a as useAuth } from "./router-B5cs8VX9.mjs";
 import { t as Input } from "./input-B8Q2ztVi.mjs";
 import { t as Skeleton } from "./skeleton-D9W9wFsj.mjs";
 import { a as formatDateTime } from "./kb-CIC7IC-H.mjs";
 import { K as ChevronRight, m as Search } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/workspace-3dcF7--G.js
+//#region node_modules/.nitro/vite/services/ssr/assets/workspace-DbKoCiQJ.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function WorkspacePage() {

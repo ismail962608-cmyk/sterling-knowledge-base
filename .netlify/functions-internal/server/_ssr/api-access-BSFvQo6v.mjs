@@ -1,10 +1,10 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { i as SENSITIVE_SECTIONS, n as DEFAULT_SCOPES, s as sectionLabel, t as API_SECTIONS } from "./api-access-DAm06mot.mjs";
-import { a as require_react, i as require_jsx_runtime } from "../_libs/@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime, s as require_react } from "../_libs/@ai-sdk/react+[...].mjs";
 import { v as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { i as useQueryClient, n as useQuery, t as useMutation } from "../_libs/tanstack__react-query.mjs";
 import { n as toast } from "../_libs/sonner.mjs";
-import { a as useAuth } from "./router-BZJde6QC.mjs";
+import { a as useAuth } from "./router-B5cs8VX9.mjs";
 import { t as cn } from "./utils-C_uf36nf.mjs";
 import { t as Button } from "./button-CEcCpetl.mjs";
 import { t as Input } from "./input-B8Q2ztVi.mjs";
@@ -12,10 +12,10 @@ import { t as Textarea } from "./textarea-kko37XEX.mjs";
 import { t as Skeleton } from "./skeleton-D9W9wFsj.mjs";
 import { t as Switch } from "./switch-Cn1w-cIH.mjs";
 import { D as KeyRound, R as Copy, X as BookOpen, _ as Plus, d as ShieldAlert, o as Trash2 } from "../_libs/lucide-react.mjs";
-import { n as createServerFn } from "./server-BeEFVZ0G.mjs";
-import { n as useServerFn, t as createSsrRpc } from "./createSsrRpc-DTroa1QN.mjs";
-import { t as requireSupabaseAuth } from "./auth-middleware-BwEYpNj2.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/api-access-BHeDb1gz.js
+import { n as createServerFn } from "./server-h1qbJlF9.mjs";
+import { n as useServerFn, t as createSsrRpc } from "./createSsrRpc-Dy9gKA2h.mjs";
+import { t as requireSupabaseAuth } from "./auth-middleware-Du1D0cTi.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/api-access-BSFvQo6v.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var listApiClients = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(createSsrRpc("24b00f2cf1d1224c6e4fe9d48d1da5faff683366744963fdd39c22ca5c13f178"));

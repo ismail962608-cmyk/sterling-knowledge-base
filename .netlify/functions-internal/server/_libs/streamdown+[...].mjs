@@ -1,5 +1,5 @@
 import { i as __toESM, n as __exportAll } from "../_runtime.mjs";
-import { a as require_react, i as require_jsx_runtime } from "./@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime, s as require_react } from "./@ai-sdk/react+[...].mjs";
 import { l as require_react_dom } from "./@floating-ui/react-dom+[...].mjs";
 import { n as clsx } from "./class-variance-authority+clsx.mjs";
 import { i as visitParents, n as visit, r as SKIP } from "./@streamdown/cjk+[...].mjs";

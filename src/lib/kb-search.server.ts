@@ -76,8 +76,8 @@ const tokenise = (q: string) =>
     .filter((t) => t.length > 2);
 
 /** Lightweight retrieval over the resort knowledge base. */
-export async function searchKnowledge(query: string, resortHint?: string): Promise<ResortHit[]> {
-  const { data: resorts } = await supabaseAdmin
+export async function searchKnowledge(query: string, resortHint?: string, client = supabaseAdmin): Promise<ResortHit[]> {
+  const { data: resorts } = await client
     .from("resorts")
     .select("id,slug,name,city,state,zone,summary,address,contact")
     .eq("is_active", true);
@@ -101,9 +101,9 @@ export async function searchKnowledge(query: string, resortHint?: string): Promi
   const hits: ResortHit[] = [];
   for (const { resort } of top) {
     const [profileRes, ...childRes] = await Promise.all([
-      supabaseAdmin.from("resort_profile").select("*").eq("resort_id", resort.id).maybeSingle(),
+      client.from("resort_profile").select("*").eq("resort_id", resort.id).maybeSingle(),
       ...CHILD_TABLES.map((spec) =>
-        supabaseAdmin.from(spec.table).select("*").eq("resort_id", resort.id).limit(14),
+        client.from(spec.table).select("*").eq("resort_id", resort.id).limit(14),
       ),
     ]);
 
@@ -149,8 +149,8 @@ export async function searchKnowledge(query: string, resortHint?: string): Promi
   return hits;
 }
 
-export async function findImages(query: string, resortHint?: string): Promise<ImageHit[]> {
-  const { data: resorts } = await supabaseAdmin
+export async function findImages(query: string, resortHint?: string, client = supabaseAdmin): Promise<ImageHit[]> {
+  const { data: resorts } = await client
     .from("resorts")
     .select("id,slug,name,hero_image_url")
     .eq("is_active", true);
@@ -171,7 +171,7 @@ export async function findImages(query: string, resortHint?: string): Promise<Im
   const pool = matching.length ? matching : all.slice(0, 3);
   if (pool.length === 0) return [];
 
-  const { data: gallery } = await supabaseAdmin
+  const { data: gallery } = await client
     .from("resort_gallery")
     .select("image_path,caption,category,resort_id")
     .in(
@@ -218,8 +218,8 @@ export async function findImages(query: string, resortHint?: string): Promise<Im
     }));
 }
 
-export async function resortIndex() {
-  const { data } = await supabaseAdmin
+export async function resortIndex(client = supabaseAdmin) {
+  const { data } = await client
     .from("resorts")
     .select("name,slug,city,state,zone,is_published")
     .eq("is_active", true)

@@ -1,5 +1,5 @@
 import { i as __toESM } from "../../_runtime.mjs";
-import { a as require_react, i as require_jsx_runtime } from "../@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime, s as require_react } from "../@ai-sdk/react+[...].mjs";
 import { l as require_react_dom } from "../@floating-ui/react-dom+[...].mjs";
 import { a as useId, c as useControllableState, f as createSlot, i as Presence, l as useLayoutEffect2, o as Primitive, p as useComposedRefs, u as createContextScope } from "./react-collapsible+[...].mjs";
 import { t as composeEventHandlers } from "../radix-ui__primitive.mjs";

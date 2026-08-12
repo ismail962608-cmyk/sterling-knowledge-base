@@ -1,5 +1,5 @@
 import { i as __toESM, r as __require, t as __commonJSMin } from "../../_runtime.mjs";
-import { a as require_react, i as require_jsx_runtime } from "../@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime, s as require_react } from "../@ai-sdk/react+[...].mjs";
 import { r as parseHref } from "../tanstack__history.mjs";
 import { l as require_react_dom } from "../@floating-ui/react-dom+[...].mjs";
 import { PassThrough, Readable } from "node:stream";

@@ -1,7 +1,7 @@
 import "../_runtime.mjs";
 import { n as toResponse, t as H3Event } from "../_libs/h3-v2+rou3+srvx.mjs";
 import { t as __exportAll } from "./rolldown-runtime-D7D4PA-g.mjs";
-import { a as require_react, i as require_jsx_runtime } from "../_libs/@ai-sdk/react+[...].mjs";
+import { o as require_jsx_runtime, s as require_react } from "../_libs/@ai-sdk/react+[...].mjs";
 import { A as resolveManifestCssLink, B as rootRouteId, D as getScriptPreloadAttrs, L as isRedirect, M as executeRewriteInput, N as invariant, O as getStylesheetHref, R as isResolvedRedirect, V as isNotFound, a as isSsrResponse, c as stripSsrResponseBody, f as RouterProvider, i as disposeSsrResponseDetached, j as _getRenderedMatches, k as resolveManifestAssetLink, n as bindSsrResponseToRequest, o as normalizeSsrResponse, r as defineHandlerCallback, s as replaceSsrResponse, t as renderRouterToStream, z as parseRedirect } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as createMemoryHistory } from "../_libs/tanstack__history.mjs";
 import { a as getOrigin, c as createSerializationAdapter, d as toCrossJSONAsync, f as toCrossJSONStream, i as getNormalizedURL, l as makeSerovalPlugin, n as mergeHeaders, o as defaultSerovalPlugins, r as attachRouterServerSsrUtils, s as createRawStreamRPCPlugin, t as waitForRequest, u as fromJSON } from "../_libs/@tanstack/router-core+[...].mjs";
@@ -85,7 +85,7 @@ var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-D-1fDXAi.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-DTOzuweN.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -107,31 +107,31 @@ async function getStartManifest(matchedRoutes) {
 var manifest = {
 	"18f939c3338e43c94c6d1e0c8b6b6ccd2b3fafb5ad5f0a453332fb3f772611ba": {
 		functionName: "createApiClient_createServerFn_handler",
-		importer: () => import("./api-admin.functions-BchOYiJB.mjs")
+		importer: () => import("./api-admin.functions-D4DRg4Qo.mjs")
 	},
 	"22f66e4147a964fc45d58f2696be71d6740ce43e68e4e29099877078f34582d6": {
 		functionName: "ensureRoleAccount_createServerFn_handler",
-		importer: () => import("./demo-auth.functions-BN3-0yt-.mjs")
+		importer: () => import("./demo-auth.functions-Bi6e03PI.mjs")
 	},
 	"24b00f2cf1d1224c6e4fe9d48d1da5faff683366744963fdd39c22ca5c13f178": {
 		functionName: "listApiClients_createServerFn_handler",
-		importer: () => import("./api-admin.functions-BchOYiJB.mjs")
+		importer: () => import("./api-admin.functions-D4DRg4Qo.mjs")
 	},
 	"480343f12bfdded5b96c643c20bc6dd794576392aad6382adfbbdc31f435d93d": {
 		functionName: "updateApiClient_createServerFn_handler",
-		importer: () => import("./api-admin.functions-BchOYiJB.mjs")
+		importer: () => import("./api-admin.functions-D4DRg4Qo.mjs")
 	},
 	"ab4899462ce67905b0a92bf5c088c3aadbe249c32cd32dca4d2c4fbada71bf6e": {
 		functionName: "deleteApiClient_createServerFn_handler",
-		importer: () => import("./api-admin.functions-BchOYiJB.mjs")
+		importer: () => import("./api-admin.functions-D4DRg4Qo.mjs")
 	},
 	"acb899bf68d07f200ef0ef37cec2eca4e3ef1ed10e3ee210833af652a6be64a0": {
 		functionName: "revokeApiToken_createServerFn_handler",
-		importer: () => import("./api-admin.functions-BchOYiJB.mjs")
+		importer: () => import("./api-admin.functions-D4DRg4Qo.mjs")
 	},
 	"d190c663ff61c9d1d8a7cefb97e3982fded7d66523bfd390cb64211b0198f62e": {
 		functionName: "createApiToken_createServerFn_handler",
-		importer: () => import("./api-admin.functions-BchOYiJB.mjs")
+		importer: () => import("./api-admin.functions-D4DRg4Qo.mjs")
 	}
 };
 async function getServerFnById(id, access) {
@@ -1322,7 +1322,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-BZJde6QC.mjs").then((n) => n.t),
+		import("./router-B5cs8VX9.mjs").then((n) => n.t),
 		import("./start-CusH_bnE.mjs"),
 		import("./empty-plugin-adapters-D9UWiqvJ.mjs")
 	]);

@@ -1,6 +1,6 @@
 import { a as TOKEN_PREFIX, r as SECTION_KEYS, t as API_SECTIONS } from "./api-access-DAm06mot.mjs";
 import { createHash, randomBytes } from "node:crypto";
-//#region node_modules/.nitro/vite/services/ssr/assets/api-gateway.server-CxUy-aAR.js
+//#region node_modules/.nitro/vite/services/ssr/assets/api-gateway.server-y4uYzWgM.js
 /** Server-only implementation of the partner metadata API. Never import from the browser. */
 function hashToken(token) {
 	return createHash("sha256").update(token.trim()).digest("hex");
@@ -25,7 +25,7 @@ async function authenticate(token) {
 		error: "missing_token",
 		message: "Provide your API token as 'Authorization: Bearer sth_live_...'."
 	};
-	const { supabaseAdmin } = await import("./client.server-B-vy_e7B.mjs");
+	const { supabaseAdmin } = await import("./client.server-By6y98ig.mjs").then((n) => n.t).then((n) => n.t);
 	const { data, error } = await supabaseAdmin.from("api_tokens").select("id, client_id, scopes, rate_limit_per_minute, expires_at, revoked_at, request_count, api_clients(id, name, is_active, allowed_resort_ids)").eq("token_hash", hashToken(token)).maybeSingle();
 	if (error || !data) return {
 		status: 401,
@@ -59,7 +59,7 @@ async function authenticate(token) {
 }
 /** Sliding one-minute window counted from the request log. */
 async function checkRateLimit(ctx) {
-	const { supabaseAdmin } = await import("./client.server-B-vy_e7B.mjs");
+	const { supabaseAdmin } = await import("./client.server-By6y98ig.mjs").then((n) => n.t).then((n) => n.t);
 	const since = (/* @__PURE__ */ new Date(Date.now() - 6e4)).toISOString();
 	const { count } = await supabaseAdmin.from("api_request_log").select("id", {
 		count: "exact",
@@ -71,7 +71,7 @@ async function checkRateLimit(ctx) {
 	};
 }
 async function logRequest(input) {
-	const { supabaseAdmin } = await import("./client.server-B-vy_e7B.mjs");
+	const { supabaseAdmin } = await import("./client.server-By6y98ig.mjs").then((n) => n.t).then((n) => n.t);
 	await supabaseAdmin.from("api_request_log").insert({
 		token_id: input.ctx?.tokenId ?? null,
 		client_id: input.ctx?.clientId ?? null,
@@ -98,7 +98,7 @@ function resolveSections(requested, scopes) {
 	};
 }
 async function listResorts(opts) {
-	const { supabaseAdmin } = await import("./client.server-B-vy_e7B.mjs");
+	const { supabaseAdmin } = await import("./client.server-By6y98ig.mjs").then((n) => n.t).then((n) => n.t);
 	let query = supabaseAdmin.from("resorts").select(RESORT_COLUMNS, { count: "exact" }).eq("is_published", true).eq("is_active", true).order("name");
 	if (opts.ctx.allowedResortIds.length) query = query.in("id", opts.ctx.allowedResortIds);
 	if (opts.zone) query = query.eq("zone", opts.zone);
@@ -114,7 +114,7 @@ async function listResorts(opts) {
 	};
 }
 async function getResort(opts) {
-	const { supabaseAdmin } = await import("./client.server-B-vy_e7B.mjs");
+	const { supabaseAdmin } = await import("./client.server-By6y98ig.mjs").then((n) => n.t).then((n) => n.t);
 	let query = supabaseAdmin.from("resorts").select(RESORT_COLUMNS).eq("is_published", true).eq("is_active", true);
 	query = opts.slug.includes("-") || !/^[0-9a-f-]{36}$/i.test(opts.slug) ? query.eq("slug", opts.slug) : query.eq("id", opts.slug);
 	const { data, error } = await query.maybeSingle();
@@ -125,7 +125,7 @@ async function getResort(opts) {
 	return attachSections(resort, opts.sections);
 }
 async function attachSections(resort, sections) {
-	const { supabaseAdmin } = await import("./client.server-B-vy_e7B.mjs");
+	const { supabaseAdmin } = await import("./client.server-By6y98ig.mjs").then((n) => n.t).then((n) => n.t);
 	const specs = API_SECTIONS.filter((s) => sections.includes(s.key) && s.table);
 	const db = supabaseAdmin;
 	const results = await Promise.all(specs.map(async (spec) => {
