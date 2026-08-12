@@ -55,46 +55,48 @@ export function AppShell() {
     <div className="min-h-screen">
       <aside
         className={cn(
-          "z-40 flex flex-col bg-sidebar px-5 py-6 text-sidebar-foreground overflow-y-auto",
+          "z-40 flex flex-col justify-between bg-sidebar px-5 py-6 text-sidebar-foreground overflow-y-auto",
           "lg:fixed lg:inset-y-0 lg:left-0 lg:w-[268px]",
           "max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:w-[268px] max-lg:transition-transform",
           open ? "max-lg:translate-x-0" : "max-lg:-translate-x-full",
         )}
       >
-        <div className="flex items-center justify-between">
-          <Link to="/directory" onClick={() => setOpen(false)}>
-            <BrandLockup invert />
-          </Link>
-          <button className="lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu">
-            <X className="h-5 w-5" />
-          </button>
+        <div>
+          <div className="flex items-center justify-between">
+            <Link to="/directory" onClick={() => setOpen(false)}>
+              <BrandLockup invert />
+            </Link>
+            <button className="lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu">
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          <nav className="mt-10 space-y-1">
+            {items.map(({ to, label, icon: Icon }) => {
+              const active = pathname === to || pathname.startsWith(`${to}/`);
+              return (
+                <Link
+                  key={to}
+                  to={to}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                      : "text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                  {label}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
 
-        <nav className="mt-10 space-y-1 mb-8">
-          {items.map(({ to, label, icon: Icon }) => {
-            const active = pathname === to || pathname.startsWith(`${to}/`);
-            return (
-              <Link
-                key={to}
-                to={to}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                  active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                    : "text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
-                )}
-              >
-                <Icon className="h-4 w-4" />
-                {label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="rounded-xl bg-sidebar-accent/60 p-3 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full brand-gradient text-xs font-semibold text-white">
+        <div className="mt-auto pt-8 flex flex-col gap-4">
+          <div className="flex items-center gap-3 px-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full brand-gradient text-xs font-semibold text-white shrink-0">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
@@ -104,14 +106,14 @@ export function AppShell() {
               </p>
             </div>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
+
+          <button
             onClick={signOut}
-            className="mt-2 w-full justify-start text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground w-full text-left"
           >
-            <LogOut className="mr-2 h-4 w-4" /> Sign out
-          </Button>
+            <LogOut className="h-4 w-4 shrink-0" />
+            Sign out
+          </button>
         </div>
       </aside>
 
