@@ -1,3 +1,15 @@
+if (typeof globalThis.WebSocket === "undefined") {
+  globalThis.WebSocket = class {
+    static CONNECTING = 0;
+    static OPEN = 1;
+    static CLOSING = 2;
+    static CLOSED = 3;
+    constructor() {
+      throw new Error("WebSockets are not supported/needed on the server.");
+    }
+  } as any;
+}
+
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
