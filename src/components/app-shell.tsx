@@ -55,7 +55,8 @@ export function AppShell() {
     <div className="min-h-screen lg:grid lg:grid-cols-[268px_1fr]">
       <aside
         className={cn(
-          "z-40 flex flex-col bg-sidebar px-5 py-6 text-sidebar-foreground",
+          "z-40 flex flex-col bg-sidebar px-5 py-6 text-sidebar-foreground overflow-y-auto",
+          "lg:sticky lg:top-0 lg:h-screen",
           "max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:w-[268px] max-lg:transition-transform",
           open ? "max-lg:translate-x-0" : "max-lg:-translate-x-full",
         )}
@@ -69,7 +70,7 @@ export function AppShell() {
           </button>
         </div>
 
-        <nav className="mt-10 flex-1 space-y-1">
+        <nav className="mt-10 space-y-1 mb-8">
           {items.map(({ to, label, icon: Icon }) => {
             const active = pathname === to || pathname.startsWith(`${to}/`);
             return (
@@ -91,7 +92,7 @@ export function AppShell() {
           })}
         </nav>
 
-        <div className="rounded-xl bg-sidebar-accent/60 p-3">
+        <div className="rounded-xl bg-sidebar-accent/60 p-3 shrink-0">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-full brand-gradient text-xs font-semibold text-white">
               {initials}
